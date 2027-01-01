@@ -18,93 +18,157 @@
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#f7efe3;color:#3b2416;overflow-x:hidden}
-header{position:sticky;top:0;z-index:50;background:rgba(247,239,227,.96);border-bottom:1px solid #e3d2b8;backdrop-filter:blur(6px)}
-.nav{max-width:960px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 14px;flex-wrap:wrap}
-.brand{font-weight:bold;letter-spacing:.04em;color:#5a2d12;margin-right:auto;font-size:1rem}
-.nav a{color:#7a3b14;text-decoration:none;font-size:.92rem;padding:6px 8px;border-radius:999px}
-.nav a:hover{background:#efe0c8}
-#cartBtn{background:#b3541e;color:#fff;border:0;border-radius:999px;padding:8px 14px;font:inherit;font-size:.92rem;cursor:pointer}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#1d120b;color:#f5e9d5;overflow-x:hidden}
+header{position:sticky;top:0;z-index:50;background:rgba(29,18,11,.97);border-bottom:1px solid #4a2c17}
+.nav{max-width:960px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:12px 16px}
+.logo{width:46px;height:46px;border-radius:14px;background:#c65a1e;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex:none}
+.brand{font-weight:bold;letter-spacing:.05em;color:#f5e9d5;margin-right:auto;font-size:1.05rem}
+.iconbtn{width:44px;height:44px;border-radius:50%;border:1px solid #6b4423;background:transparent;color:#f5e9d5;font-size:1.15rem;cursor:pointer;flex:none;display:flex;align-items:center;justify-content:center;text-decoration:none;position:relative}
+#cartBtn{width:48px;height:48px;border-radius:50%;border:0;background:#d96c2c;color:#fff;font-size:1.25rem;cursor:pointer;flex:none;position:relative}
+#cartBadge{position:absolute;top:-4px;right:-4px;background:#f7c948;color:#3b2416;font-size:.72rem;font-weight:bold;min-width:20px;height:20px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 5px;font-family:Arial,sans-serif}
+.links{max-width:960px;margin:0 auto;display:flex;gap:4px;padding:0 16px 10px;flex-wrap:wrap}
+.links a{color:#e8c99a;text-decoration:none;font-size:.95rem;padding:6px 10px;border-radius:999px}
+.links a:hover{background:#33200f}
 main{max-width:960px;margin:0 auto;padding:0 16px 90px}
-.hero{text-align:center;padding:44px 8px 26px}
-.hero .place{color:#a0522d;margin:0}
-h1{font-size:clamp(2rem,8vw,3.4rem);margin:.15em 0;color:#40200e;letter-spacing:.02em}
-.tag{font-size:clamp(1.1rem,4.5vw,1.45rem);color:#a0522d;margin:.3em 0}
-.slogan{font-style:italic;color:#6b4423}
-.hero p{line-height:1.7}
-.kulhad{font-size:3.2rem;line-height:1;margin:8px 0}
-.steam{display:inline-block;animation:rise 2.6s ease-in-out infinite;color:#b98a4e}
-@keyframes rise{0%,100%{transform:translateY(0);opacity:.55}50%{transform:translateY(-6px);opacity:1}}
-@media (prefers-reduced-motion:reduce){.steam{animation:none}html{scroll-behavior:auto}}
-.btn{display:inline-block;margin:10px 4px;padding:14px 28px;background:#b3541e;color:#fff;border:0;border-radius:999px;font:inherit;font-size:1.05rem;cursor:pointer;text-decoration:none}
-.btn.ghost{background:#fff8ec;color:#7a3b14;border:1px solid #d9bd8f}
+.hero{padding:18px 0 10px}
+.herocard{position:relative;border-radius:26px;overflow:hidden;border:1px solid #6b4423;background:linear-gradient(160deg,#3a2412,#241407 60%,#170d05)}
+.herocard svg{display:block;width:100%;height:auto}
+.pill{position:absolute;left:14px;background:rgba(20,12,6,.82);color:#f7c948;border-radius:999px;padding:8px 16px;font-size:.92rem;font-weight:bold;max-width:calc(100% - 28px)}
+.pill.top{top:14px}
+.pill.bottom{bottom:14px;color:#f5e9d5;font-weight:normal}
+.eyebrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:22px 0 6px}
+.eyebrow .txt{color:#e07b39;letter-spacing:.14em;font-size:.9rem;font-weight:bold}
+.loc{margin-left:auto;border:1px solid #c98a3d;color:#f5e9d5;border-radius:999px;padding:6px 14px;font-size:.9rem}
+h1{font-size:clamp(2.3rem,9vw,4rem);line-height:1.08;margin:.1em 0;color:#f8efdd;font-weight:600}
+.subbold{font-size:clamp(1.15rem,4.5vw,1.5rem);font-weight:bold;color:#f5e9d5;line-height:1.4;margin:.5em 0}
+.hero p{line-height:1.7;color:#d9c3a3}
+.slogan{font-style:italic;color:#e8c99a}
+.btn{display:inline-block;margin:10px 4px;padding:14px 28px;background:#c65a1e;color:#fff;border:0;border-radius:999px;font:inherit;font-size:1.05rem;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:#f0d9b5;border:1px solid #8a5a2b}
 .btn:active{transform:scale(.98)}
 section{padding:26px 0 6px}
-h2{font-size:1.7rem;color:#40200e;margin:.2em 0 .1em}
-.sub{color:#7a5a38;margin:.1em 0 16px;line-height:1.6}
+h2{font-size:1.7rem;color:#f8efdd;margin:.2em 0 .1em}
+.sub{color:#c9ab84;margin:.1em 0 16px;line-height:1.6}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.card{background:#fffaf0;border:1px solid #e8d7ba;border-radius:18px;padding:18px;box-shadow:0 4px 14px rgba(90,45,18,.07)}
-.card h3{margin:.1em 0 .25em;font-size:1.2rem;color:#4a2712}
-.card p{margin:.2em 0 .7em;color:#6b4a2c;line-height:1.55;font-size:.96rem}
-.price{font-size:1.25rem;font-weight:bold;color:#a0522d}
+.card{background:#2a1a0e;border:1px solid #4a2c17;border-radius:18px;padding:18px}
+.card h3{margin:.1em 0 .25em;font-size:1.2rem;color:#f8efdd}
+.card p{margin:.2em 0 .7em;color:#c9ab84;line-height:1.55;font-size:.96rem}
+.price{font-size:1.25rem;font-weight:bold;color:#f0a35e}
 .qtyrow{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
-.qtyrow button{border:1px solid #d9bd8f;background:#fff8ec;color:#7a3b14;border-radius:999px;padding:6px 12px;font:inherit;font-size:.9rem;cursor:pointer}
-.qtyrow button.sel{background:#b3541e;color:#fff;border-color:#b3541e}
-.addbtn{width:100%;padding:12px;background:#b3541e;color:#fff;border:0;border-radius:12px;font:inherit;font-size:1rem;cursor:pointer}
+.qtyrow button{border:1px solid #8a5a2b;background:#33200f;color:#f0d9b5;border-radius:999px;padding:6px 12px;font:inherit;font-size:.9rem;cursor:pointer}
+.qtyrow button.sel{background:#c65a1e;color:#fff;border-color:#c65a1e}
+.addbtn{width:100%;padding:12px;background:#c65a1e;color:#fff;border:0;border-radius:12px;font:inherit;font-size:1rem;cursor:pointer}
 .addbtn:active{transform:scale(.98)}
-.offer{background:linear-gradient(135deg,#fff3da,#fbe3c2);border:1px solid #e0b878}
+.offer{background:linear-gradient(135deg,#3d2510,#2a1a0e);border:1px solid #c98a3d}
 .strike{text-decoration:line-through;color:#9a7a52}
-.panel{background:#fffaf0;border:1px solid #e8d7ba;border-radius:18px;padding:18px;box-shadow:0 4px 14px rgba(90,45,18,.07)}
-.ing{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed #e8d7ba;flex-wrap:wrap}
+.panel{background:#2a1a0e;border:1px solid #4a2c17;border-radius:18px;padding:18px}
+.ing{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed #4a2c17;flex-wrap:wrap}
 .ing:last-child{border-bottom:0}
 .ing label{flex:1;min-width:150px;cursor:pointer}
-.ing .ip{color:#a0522d;font-weight:bold}
-.ing input[type=checkbox]{width:20px;height:20px;accent-color:#b3541e}
-select,input[type=text],input[type=tel],textarea{width:100%;padding:12px;border:1px solid #d9bd8f;border-radius:12px;font:inherit;background:#fffdf7;color:#3b2416;margin:4px 0 12px}
-label.fl{display:block;font-size:.95rem;color:#5a3a20;margin-top:6px}
+.ing .ip{color:#f0a35e;font-weight:bold}
+.ing input[type=checkbox]{width:20px;height:20px;accent-color:#c65a1e}
+select,input[type=text],input[type=tel],textarea{width:100%;padding:12px;border:1px solid #6b4423;border-radius:12px;font:inherit;background:#1d120b;color:#f5e9d5;margin:4px 0 12px}
+label.fl{display:block;font-size:.95rem;color:#e8c99a;margin-top:6px}
 .radio{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0 12px}
 .radio label{display:flex;gap:6px;align-items:center;cursor:pointer}
-.radio input{width:18px;height:18px;accent-color:#b3541e}
-.totalbar{display:flex;justify-content:space-between;align-items:center;background:#40200e;color:#f7efe3;border-radius:14px;padding:14px 16px;margin:14px 0;font-size:1.05rem;flex-wrap:wrap;gap:8px}
-.totalbar b{color:#f2c879;font-size:1.3rem}
-.cartitem{display:flex;align-items:center;gap:8px;padding:12px 0;border-bottom:1px dashed #e8d7ba;flex-wrap:wrap}
+.radio input{width:18px;height:18px;accent-color:#c65a1e}
+.totalbar{display:flex;justify-content:space-between;align-items:center;background:#170d05;border:1px solid #6b4423;color:#f5e9d5;border-radius:14px;padding:14px 16px;margin:14px 0;font-size:1.05rem;flex-wrap:wrap;gap:8px}
+.totalbar b{color:#f7c948;font-size:1.3rem}
+.cartitem{display:flex;align-items:center;gap:8px;padding:12px 0;border-bottom:1px dashed #4a2c17;flex-wrap:wrap}
 .cartitem .nm{flex:1;min-width:140px}
-.cartitem .nm small{display:block;color:#7a5a38}
+.cartitem .nm small{display:block;color:#c9ab84}
 .stepper{display:flex;align-items:center;gap:6px}
-.stepper button{width:32px;height:32px;border-radius:50%;border:1px solid #d9bd8f;background:#fff8ec;color:#7a3b14;font-size:1.1rem;cursor:pointer;line-height:1}
+.stepper button{width:32px;height:32px;border-radius:50%;border:1px solid #8a5a2b;background:#33200f;color:#f0d9b5;font-size:1.1rem;cursor:pointer;line-height:1}
 .stepper b{min-width:34px;text-align:center}
-.remove{background:none;border:0;color:#b03a1e;font:inherit;cursor:pointer;font-size:.9rem}
-.empty{color:#7a5a38;text-align:center;padding:18px 0;line-height:1.6}
-.note{background:#fdf3df;border:1px solid #e8d7ba;border-radius:12px;padding:12px 14px;line-height:1.6;font-size:.95rem;color:#5a3a20}
-#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,80px);background:#40200e;color:#f7efe3;padding:12px 20px;border-radius:999px;z-index:99;transition:transform .3s;max-width:92vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.remove{background:none;border:0;color:#ff9a7a;font:inherit;cursor:pointer;font-size:.9rem}
+.empty{color:#c9ab84;text-align:center;padding:18px 0;line-height:1.6}
+.note{background:#33200f;border:1px solid #6b4423;border-radius:12px;padding:12px 14px;line-height:1.6;font-size:.95rem;color:#e8c99a}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,80px);background:#f5e9d5;color:#3b2416;padding:12px 20px;border-radius:999px;z-index:99;transition:transform .3s;max-width:92vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.4)}
 #toast.show{transform:translate(-50%,0)}
 #confirm{display:none}
 #confirm .big{font-size:2.6rem;text-align:center;margin:6px 0}
-pre.ordertext{white-space:pre-wrap;background:#fffdf7;border:1px dashed #d9bd8f;border-radius:12px;padding:14px;font:inherit;line-height:1.6;word-break:break-word}
-footer{text-align:center;padding:34px 16px 46px;color:#6b4423;line-height:1.8;border-top:1px solid #e3d2b8;margin-top:30px}
-#tuneBtn{position:fixed;right:14px;bottom:14px;z-index:60;background:#fff8ec;border:1px solid #d9bd8f;color:#7a3b14;border-radius:999px;padding:10px 16px;font:inherit;font-size:.92rem;cursor:pointer;box-shadow:0 6px 18px rgba(90,45,18,.18)}
-@media(max-width:520px){.brand{width:100%}.nav{gap:4px}.nav a{font-size:.88rem;padding:5px 6px}}
+pre.ordertext{white-space:pre-wrap;background:#1d120b;border:1px dashed #8a5a2b;border-radius:12px;padding:14px;font:inherit;line-height:1.6;word-break:break-word}
+footer{text-align:center;padding:34px 16px 46px;color:#c9ab84;line-height:1.8;border-top:1px solid #4a2c17;margin-top:30px}
+#tuneBtn{position:fixed;right:14px;bottom:14px;z-index:60;background:#2a1a0e;border:1px solid #8a5a2b;color:#f0d9b5;border-radius:999px;padding:10px 16px;font:inherit;font-size:.92rem;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.steam{animation:rise 2.8s ease-in-out infinite}
+.steam2{animation:rise 2.8s ease-in-out .7s infinite}
+.steam3{animation:rise 2.8s ease-in-out 1.4s infinite}
+@keyframes rise{0%,100%{opacity:.25;transform:translateY(4px)}50%{opacity:.85;transform:translateY(-5px)}}
+@media (prefers-reduced-motion:reduce){.steam,.steam2,.steam3{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <header>
 <nav class="nav">
-<span class="brand">☕ DOSTI WALI CHAI – Kanpur</span>
+<span class="logo">☕</span>
+<span class="brand">DOSTI WALI CHAI</span>
+<a class="iconbtn" href="#offers" aria-label="Offers">🔔</a>
+<button id="cartBtn" type="button" aria-label="Cart">🛒<span id="cartBadge">0</span></button>
+<a class="iconbtn" href="#menu" aria-label="Menu">☰</a>
+</nav>
+<div class="links">
 <a href="#menu">Menu</a>
 <a href="#build">Build Your Chai</a>
 <a href="#offers">Offers</a>
 <a href="#order">Order</a>
-<button id="cartBtn" type="button">Cart · ₹0</button>
-</nav>
+</div>
 </header>
 <main>
 <div class="hero">
-<p class="place">☕ Kanpur · कानपुर</p>
-<div class="kulhad"><span class="steam">〰</span>🏺<span class="steam">〰</span></div>
-<h1>DOSTI WALI CHAI</h1>
-<p class="tag">दोस्ती वाली चाय — हर कुल्हड़ में स्वाद, हर घूंट में याद!</p>
+<div class="herocard">
+<svg viewBox="0 0 800 520" role="img" aria-label="Garam kulhad chai, bhaap aur kettle">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a2c14"/><stop offset=".55" stop-color="#2e1a0a"/><stop offset="1" stop-color="#180d04"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".62" r=".55"><stop offset="0" stop-color="#ffb35c" stop-opacity=".55"/><stop offset="1" stop-color="#ffb35c" stop-opacity="0"/></radialGradient>
+<linearGradient id="kul" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d97b45"/><stop offset="1" stop-color="#9c4a1e"/></linearGradient>
+<linearGradient id="chai" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8a860"/><stop offset="1" stop-color="#b96a28"/></linearGradient>
+<linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8d8378"/><stop offset=".5" stop-color="#cfc4b4"/><stop offset="1" stop-color="#6e6357"/></linearGradient>
+</defs>
+<rect width="800" height="520" fill="url(#bg)"/>
+<rect width="800" height="520" fill="url(#glow)"/>
+<g opacity=".5" fill="#f7c948"><circle cx="90" cy="80" r="3"/><circle cx="700" cy="60" r="3"/><circle cx="620" cy="130" r="2"/><circle cx="160" cy="150" r="2"/><circle cx="740" cy="200" r="2"/></g>
+<!-- kettle right -->
+<g>
+<path d="M600 300 q-8-110 70-118 q78 8 70 118 l-6 90 q-64 18-128 0 z" fill="url(#steel)"/>
+<path d="M600 300 q-46-6-58-52 q34 4 52 26z" fill="#7a6e5e"/>
+<path d="M632 184 q38-34 76 0" fill="none" stroke="#5c5145" stroke-width="10" stroke-linecap="round"/>
+<rect x="656" y="168" width="28" height="16" rx="6" fill="#4a4036"/>
+<path d="M606 392 q64 16 128 0 l2 22 q-66 16-132 0z" fill="#3a3129"/>
+<path class="steam2" d="M545 215 q-8-26 4-44 q12-18 4-40" fill="none" stroke="#f5e9d5" stroke-width="6" stroke-linecap="round" opacity=".5"/>
+</g>
+<!-- glasses left -->
+<g opacity=".85">
+<g fill="#d8c9ae" opacity=".35"><path d="M70 300 h64 l-8 96 h-48z"/><path d="M150 300 h64 l-8 96 h-48z"/></g>
+<g stroke="#e8dcc2" stroke-width="3" fill="none" opacity=".7"><path d="M70 300 h64 l-8 96 h-48z"/><path d="M150 300 h64 l-8 96 h-48z"/></g>
+</g>
+<!-- table -->
+<rect x="0" y="428" width="800" height="92" fill="#241407"/>
+<rect x="0" y="428" width="800" height="8" fill="#5a3a1c"/>
+<ellipse cx="400" cy="446" rx="190" ry="20" fill="#000" opacity=".45"/>
+<!-- kulhad -->
+<g>
+<path class="steam" d="M352 208 q-12-34 2-58 q14-24 2-52" fill="none" stroke="#f8efdd" stroke-width="8" stroke-linecap="round"/>
+<path class="steam2" d="M400 196 q-12-38 2-64 q14-26 2-56" fill="none" stroke="#f8efdd" stroke-width="9" stroke-linecap="round"/>
+<path class="steam3" d="M448 208 q-12-34 2-58 q14-24 2-52" fill="none" stroke="#f8efdd" stroke-width="8" stroke-linecap="round"/>
+<path d="M288 252 h224 l-26 168 q-4 26-32 26 h-108 q-28 0-32-26z" fill="url(#kul)"/>
+<path d="M288 252 h224 l-4 30 h-216z" fill="#b85c28"/>
+<ellipse cx="400" cy="252" rx="112" ry="20" fill="#8a4218"/>
+<ellipse cx="400" cy="250" rx="100" ry="16" fill="url(#chai)"/>
+<ellipse cx="368" cy="246" rx="34" ry="6" fill="#f7d9a8" opacity=".75"/>
+<path d="M306 330 q94 22 188 0" fill="none" stroke="#7c3a14" stroke-width="5" opacity=".6"/>
+<path d="M314 378 q86 20 172 0" fill="none" stroke="#7c3a14" stroke-width="5" opacity=".5"/>
+</g>
+<!-- flame glow under kulhad -->
+<ellipse cx="400" cy="452" rx="90" ry="10" fill="#ff9a3c" opacity=".35"/>
+</svg>
+<span class="pill top">Welcome to New Year — 10% OFF every kulhad!</span>
+<span class="pill bottom">Winter Morning • Kettle • Hot Kulhad</span>
+</div>
+<div class="eyebrow"><span class="txt">दोस्ती वाली चाय — DOSTI WALI CHAI</span><span class="loc">📍 Kanpur</span></div>
+<h1>Your Perfect Chai Starts Here.</h1>
+<p class="subbold">Choose your pasand, apna swaad, apni chai!</p>
+<p>हर कुल्हड़ में स्वाद, हर घूंट में याद! Add milk, elaichi or kesar — the price updates live with every ingredient.</p>
 <p class="slogan">दोस्ती दोस्ती यारी, चाय की टपरी मेरी प्यारी।</p>
-<p>Apni chai khud banao — adrak, elaichi, kesar, masala, apne hisaab ki cheeni aur kadakpan, live price ke saath. Menu dekho, kulhad banao aur yahi website par order karo.</p>
 <a class="btn" href="#menu">Chai Order Karo →</a>
 <a class="btn ghost" href="#build">Apni Chai Banao</a>
 </div>
@@ -285,7 +349,7 @@ function renderCart(){
   }).join("");
  }
  document.getElementById("cartTotal").textContent=money(total);
- document.getElementById("cartBtn").textContent="Cart ("+cups+") · "+money(total);
+ document.getElementById("cartBadge").textContent=cups;document.getElementById("cartBtn").setAttribute("aria-label","Cart, "+cups+" cup, "+money(total));
 }
 document.getElementById("cartItems").addEventListener("click",function(e){
  var inc=e.target.closest("[data-inc]"),dec=e.target.closest("[data-dec]"),rem=e.target.closest("[data-rem]");
