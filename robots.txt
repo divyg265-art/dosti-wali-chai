@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dostiwalichai-divyg265-5150.vercel.app/sitemap.xml
