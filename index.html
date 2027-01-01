@@ -16,22 +16,380 @@
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"Dosti Wali Chai","alternateName":"दोस्ती वाली चाय","slogan":"हर कुल्हड़ में स्वाद, हर घूंट में याद!","areaServed":"Kanpur","url":"https://dostiwalichai-divyg265-5150.vercel.app/"}
 </script>
 <style>
-body{margin:0;font-family:Georgia,serif;background:#f7efe3;color:#3b2416;text-align:center}
-main{max-width:720px;margin:0 auto;padding:48px 20px}
-h1{font-size:2.2rem;margin:.2em 0}
-.tag{font-size:1.3rem;color:#a0522d}
-a.btn{display:inline-block;margin:24px 0;padding:16px 34px;background:#b3541e;color:#fff;text-decoration:none;border-radius:999px;font-size:1.15rem}
-p{line-height:1.7;font-size:1.05rem}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#f7efe3;color:#3b2416;overflow-x:hidden}
+header{position:sticky;top:0;z-index:50;background:rgba(247,239,227,.96);border-bottom:1px solid #e3d2b8;backdrop-filter:blur(6px)}
+.nav{max-width:960px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 14px;flex-wrap:wrap}
+.brand{font-weight:bold;letter-spacing:.04em;color:#5a2d12;margin-right:auto;font-size:1rem}
+.nav a{color:#7a3b14;text-decoration:none;font-size:.92rem;padding:6px 8px;border-radius:999px}
+.nav a:hover{background:#efe0c8}
+#cartBtn{background:#b3541e;color:#fff;border:0;border-radius:999px;padding:8px 14px;font:inherit;font-size:.92rem;cursor:pointer}
+main{max-width:960px;margin:0 auto;padding:0 16px 90px}
+.hero{text-align:center;padding:44px 8px 26px}
+.hero .place{color:#a0522d;margin:0}
+h1{font-size:clamp(2rem,8vw,3.4rem);margin:.15em 0;color:#40200e;letter-spacing:.02em}
+.tag{font-size:clamp(1.1rem,4.5vw,1.45rem);color:#a0522d;margin:.3em 0}
+.slogan{font-style:italic;color:#6b4423}
+.hero p{line-height:1.7}
+.kulhad{font-size:3.2rem;line-height:1;margin:8px 0}
+.steam{display:inline-block;animation:rise 2.6s ease-in-out infinite;color:#b98a4e}
+@keyframes rise{0%,100%{transform:translateY(0);opacity:.55}50%{transform:translateY(-6px);opacity:1}}
+@media (prefers-reduced-motion:reduce){.steam{animation:none}html{scroll-behavior:auto}}
+.btn{display:inline-block;margin:10px 4px;padding:14px 28px;background:#b3541e;color:#fff;border:0;border-radius:999px;font:inherit;font-size:1.05rem;cursor:pointer;text-decoration:none}
+.btn.ghost{background:#fff8ec;color:#7a3b14;border:1px solid #d9bd8f}
+.btn:active{transform:scale(.98)}
+section{padding:26px 0 6px}
+h2{font-size:1.7rem;color:#40200e;margin:.2em 0 .1em}
+.sub{color:#7a5a38;margin:.1em 0 16px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:#fffaf0;border:1px solid #e8d7ba;border-radius:18px;padding:18px;box-shadow:0 4px 14px rgba(90,45,18,.07)}
+.card h3{margin:.1em 0 .25em;font-size:1.2rem;color:#4a2712}
+.card p{margin:.2em 0 .7em;color:#6b4a2c;line-height:1.55;font-size:.96rem}
+.price{font-size:1.25rem;font-weight:bold;color:#a0522d}
+.qtyrow{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.qtyrow button{border:1px solid #d9bd8f;background:#fff8ec;color:#7a3b14;border-radius:999px;padding:6px 12px;font:inherit;font-size:.9rem;cursor:pointer}
+.qtyrow button.sel{background:#b3541e;color:#fff;border-color:#b3541e}
+.addbtn{width:100%;padding:12px;background:#b3541e;color:#fff;border:0;border-radius:12px;font:inherit;font-size:1rem;cursor:pointer}
+.addbtn:active{transform:scale(.98)}
+.offer{background:linear-gradient(135deg,#fff3da,#fbe3c2);border:1px solid #e0b878}
+.strike{text-decoration:line-through;color:#9a7a52}
+.panel{background:#fffaf0;border:1px solid #e8d7ba;border-radius:18px;padding:18px;box-shadow:0 4px 14px rgba(90,45,18,.07)}
+.ing{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed #e8d7ba;flex-wrap:wrap}
+.ing:last-child{border-bottom:0}
+.ing label{flex:1;min-width:150px;cursor:pointer}
+.ing .ip{color:#a0522d;font-weight:bold}
+.ing input[type=checkbox]{width:20px;height:20px;accent-color:#b3541e}
+select,input[type=text],input[type=tel],textarea{width:100%;padding:12px;border:1px solid #d9bd8f;border-radius:12px;font:inherit;background:#fffdf7;color:#3b2416;margin:4px 0 12px}
+label.fl{display:block;font-size:.95rem;color:#5a3a20;margin-top:6px}
+.radio{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0 12px}
+.radio label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.radio input{width:18px;height:18px;accent-color:#b3541e}
+.totalbar{display:flex;justify-content:space-between;align-items:center;background:#40200e;color:#f7efe3;border-radius:14px;padding:14px 16px;margin:14px 0;font-size:1.05rem;flex-wrap:wrap;gap:8px}
+.totalbar b{color:#f2c879;font-size:1.3rem}
+.cartitem{display:flex;align-items:center;gap:8px;padding:12px 0;border-bottom:1px dashed #e8d7ba;flex-wrap:wrap}
+.cartitem .nm{flex:1;min-width:140px}
+.cartitem .nm small{display:block;color:#7a5a38}
+.stepper{display:flex;align-items:center;gap:6px}
+.stepper button{width:32px;height:32px;border-radius:50%;border:1px solid #d9bd8f;background:#fff8ec;color:#7a3b14;font-size:1.1rem;cursor:pointer;line-height:1}
+.stepper b{min-width:34px;text-align:center}
+.remove{background:none;border:0;color:#b03a1e;font:inherit;cursor:pointer;font-size:.9rem}
+.empty{color:#7a5a38;text-align:center;padding:18px 0;line-height:1.6}
+.note{background:#fdf3df;border:1px solid #e8d7ba;border-radius:12px;padding:12px 14px;line-height:1.6;font-size:.95rem;color:#5a3a20}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,80px);background:#40200e;color:#f7efe3;padding:12px 20px;border-radius:999px;z-index:99;transition:transform .3s;max-width:92vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#toast.show{transform:translate(-50%,0)}
+#confirm{display:none}
+#confirm .big{font-size:2.6rem;text-align:center;margin:6px 0}
+pre.ordertext{white-space:pre-wrap;background:#fffdf7;border:1px dashed #d9bd8f;border-radius:12px;padding:14px;font:inherit;line-height:1.6;word-break:break-word}
+footer{text-align:center;padding:34px 16px 46px;color:#6b4423;line-height:1.8;border-top:1px solid #e3d2b8;margin-top:30px}
+#tuneBtn{position:fixed;right:14px;bottom:14px;z-index:60;background:#fff8ec;border:1px solid #d9bd8f;color:#7a3b14;border-radius:999px;padding:10px 16px;font:inherit;font-size:.92rem;cursor:pointer;box-shadow:0 6px 18px rgba(90,45,18,.18)}
+@media(max-width:520px){.brand{width:100%}.nav{gap:4px}.nav a{font-size:.88rem;padding:5px 6px}}
 </style>
 </head>
 <body>
+<header>
+<nav class="nav">
+<span class="brand">☕ DOSTI WALI CHAI – Kanpur</span>
+<a href="#menu">Menu</a>
+<a href="#build">Build Your Chai</a>
+<a href="#offers">Offers</a>
+<a href="#order">Order</a>
+<button id="cartBtn" type="button">Cart · ₹0</button>
+</nav>
+</header>
 <main>
-<p>☕ Kanpur · कानपुर</p>
+<div class="hero">
+<p class="place">☕ Kanpur · कानपुर</p>
+<div class="kulhad"><span class="steam">〰</span>🏺<span class="steam">〰</span></div>
 <h1>DOSTI WALI CHAI</h1>
 <p class="tag">दोस्ती वाली चाय — हर कुल्हड़ में स्वाद, हर घूंट में याद!</p>
-<p>दोस्ती दोस्ती यारी, चाय की टपरी मेरी प्यारी। Apni chai khud banao — adrak, elaichi, kesar, masala, apne hisaab ki cheeni aur kadakpan, live price ke saath. Menu dekho, kulhad banao aur online order karo.</p>
-<a class="btn" href="https://muse.ai/s/chai-ki-tapri-orders-xxy6xdxpreuivxt/iCzUe_kv-5CSElxb16P9yrjJZQN9ZwGq0gQJ5XXHQso">Chai Order Karo →</a>
-<p>Dosti Wali Chai Kanpur ki poori website upar wale button par hai — menu, build your own chai, offers aur order tracking sab wahi milega.</p>
+<p class="slogan">दोस्ती दोस्ती यारी, चाय की टपरी मेरी प्यारी।</p>
+<p>Apni chai khud banao — adrak, elaichi, kesar, masala, apne hisaab ki cheeni aur kadakpan, live price ke saath. Menu dekho, kulhad banao aur yahi website par order karo.</p>
+<a class="btn" href="#menu">Chai Order Karo →</a>
+<a class="btn ghost" href="#build">Apni Chai Banao</a>
+</div>
+
+<section id="menu">
+<h2>Menu</h2>
+<p class="sub">Jo chai pasand aaye, quantity chuno aur Add to Cart dabao. Ek saath 20, 50, 100 cup bhi ho jayenge — zyada se zyada 1000 cup.</p>
+<div class="grid" id="menuGrid"></div>
+</section>
+
+<section id="offers">
+<h2>Offers</h2>
+<p class="sub">Doston ke saath chai ka maza, kam daam me.</p>
+<div class="grid">
+<div class="card offer">
+<h3>🎉 Welcome New Year Combo</h3>
+<p>2 Masala Kulhad Chai + 2 Cutting Chai</p>
+<p><span class="price">₹50</span> <span class="strike">₹60</span></p>
+<div class="qtyrow" data-qtyfor="combo"></div>
+<button class="addbtn" type="button" data-add="combo">Add to Cart</button>
+</div>
+</div>
+</section>
+
+<section id="build">
+<h2>Build Your Chai</h2>
+<p class="sub">Base chai ₹20. Jo ingredient chahiye tick karo, price turant badlega. Cheeni aur kadakpan apne hisaab se chuno.</p>
+<div class="panel">
+<div class="ing"><label><input type="checkbox" class="ingcb" data-name="Adrak" data-price="5"> Adrak (अदरक)</label><span class="ip">+₹5</span></div>
+<div class="ing"><label><input type="checkbox" class="ingcb" data-name="Elaichi" data-price="8"> Elaichi (इलायची)</label><span class="ip">+₹8</span></div>
+<div class="ing"><label><input type="checkbox" class="ingcb" data-name="Kesar" data-price="15"> Kesar (केसर)</label><span class="ip">+₹15</span></div>
+<div class="ing"><label><input type="checkbox" class="ingcb" data-name="Masala" data-price="5"> Masala (मसाला)</label><span class="ip">+₹5</span></div>
+<label class="fl" for="cheeni">Cheeni (चीनी)</label>
+<select id="cheeni">
+<option>Cheeni: Normal</option>
+<option>Cheeni: Kam</option>
+<option>Cheeni: Zyada</option>
+<option>Cheeni: Bina cheeni</option>
+<option>Cheeni: Gud (jaggery)</option>
+</select>
+<label class="fl" for="kadak">Kadakpan (कड़कपन)</label>
+<select id="kadak">
+<option>Kadakpan: Normal</option>
+<option>Kadakpan: Halki</option>
+<option>Kadakpan: Kadak</option>
+<option>Kadakpan: Extra kadak</option>
+</select>
+<label class="fl">Kitne cup?</label>
+<div class="qtyrow" data-qtyfor="custom"></div>
+<div class="totalbar"><span>Your Chai Price</span><b id="customTotal">₹20</b></div>
+<button class="addbtn" type="button" id="addCustom">ADD CUSTOMIZED CHAI TO CART</button>
+<button class="btn ghost" type="button" id="resetCustom" style="width:100%;margin:10px 0 0">RESET CUSTOMIZATION</button>
+</div>
+</section>
+
+<section id="cart">
+<h2>Cart</h2>
+<p class="sub">Yahan quantity badha-ghata sakte ho, item hata bhi sakte ho.</p>
+<div class="panel">
+<div id="cartItems"><p class="empty">Cart abhi khaali hai.<br>Upar menu se chai add karo ☕</p></div>
+<div class="totalbar"><span>Total</span><b id="cartTotal">₹0</b></div>
+<a class="btn" href="#order" style="display:block;text-align:center;margin:0">Order Karne Aage Badho →</a>
+</div>
+</section>
+
+<section id="order">
+<h2>Order Karo</h2>
+<p class="sub">Naam aur phone bharo, pickup ya delivery chuno. Payment chai milne par — Cash (COD) ya UPI, jo suvidha ho.</p>
+<div class="panel">
+<form id="orderForm">
+<label class="fl" for="custName">Aapka naam *</label>
+<input type="text" id="custName" required autocomplete="name" placeholder="Naam likho">
+<label class="fl" for="custPhone">Phone number *</label>
+<input type="tel" id="custPhone" required autocomplete="tel" inputmode="tel" placeholder="10 digit mobile number">
+<label class="fl">Chai kaise loge?</label>
+<div class="radio">
+<label><input type="radio" name="mode" value="Pickup (dukaan se le jayenge)" checked> Pickup</label>
+<label><input type="radio" name="mode" value="Delivery"> Delivery</label>
+</div>
+<label class="fl" for="custAddr">Address (delivery ke liye)</label>
+<textarea id="custAddr" rows="2" placeholder="Ghar ka pata, landmark ke saath"></textarea>
+<label class="fl">Payment</label>
+<div class="radio">
+<label><input type="radio" name="pay" value="Cash on delivery / pickup (COD)" checked> Cash (COD)</label>
+<label><input type="radio" name="pay" value="UPI on delivery / pickup"> UPI</label>
+</div>
+<p class="note">Payment abhi online nahi liya jata — chai milne par cash ya UPI se de dena. Order bhejne ke baad dukaan par order confirm hoga.</p>
+<button class="addbtn" type="submit" style="margin-top:12px">Order Bhejo</button>
+</form>
+<div id="confirm">
+<div class="big">☕✅</div>
+<h3 style="text-align:center;margin:.2em 0">Order mil gaya hai!</h3>
+<p style="text-align:center;line-height:1.7">Aapki chai ban rahi hai — takreeban <b>5 minute</b> me ready ho jayegi.<br>Dukaan par order confirm hoga, payment chai milne par cash/UPI se.</p>
+<pre class="ordertext" id="orderText"></pre>
+<button class="addbtn" type="button" id="copyOrder">Order copy karo</button>
+<button class="btn ghost" type="button" id="newOrder" style="width:100%;margin:10px 0 0">Naya order karo</button>
+</div>
+</div>
+</section>
 </main>
+<footer>
+<p><b>DOSTI WALI CHAI – Kanpur</b><br>
+दोस्ती वाली चाय — हर कुल्हड़ में स्वाद, हर घूंट में याद!<br>
+दोस्ती दोस्ती यारी, चाय की टपरी मेरी प्यारी।<br>
+Kanpur · कानपुर</p>
+</footer>
+<button id="tuneBtn" type="button">🎵 Tapri Tune chalao</button>
+<div id="toast" role="status"></div>
+<script>
+(function(){
+"use strict";
+var MENU=[
+ {id:"cutting",name:"Cutting Chai",desc:"Chhoti glass, full kadak — tapri wali asli cutting.",price:10},
+ {id:"adrak",name:"Adrak Chai",desc:"Taza adrak ki tez khushbu, sardi me best.",price:20},
+ {id:"masala",name:"Masala Kulhad Chai",desc:"Mitti ke kulhad me masaledar chai, sabse zyada bikne wali.",price:20},
+ {id:"elaichi",name:"Elaichi Chai",desc:"Elaichi ki meethi khushbu wali halki chai.",price:30},
+ {id:"kulhad",name:"Kulhad Chai",desc:"Bada kulhad, garma-garam, doston ke saath peene wali.",price:30},
+ {id:"combo",name:"Welcome New Year Combo",desc:"2 Masala Kulhad Chai + 2 Cutting Chai",price:50}
+];
+var QTYS=[1,5,10,20,50,100], MAXQ=1000, BASE=20;
+var chosenQty={custom:1}, cart=[];
+MENU.forEach(function(m){chosenQty[m.id]=1;});
+var toastEl=document.getElementById("toast"),toastTimer=null;
+function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove("show");},2600);}
+function money(n){return "₹"+n.toLocaleString("en-IN");}
+function qtyRowHTML(id){
+ var h=QTYS.map(function(q){return '<button type="button" data-q="'+q+'" data-for="'+id+'"'+(chosenQty[id]===q?' class="sel"':'')+'>'+q+'</button>';}).join("");
+ return h+'<button type="button" data-q="type" data-for="'+id+'">Apni sankhya…</button>';
+}
+function paintQtyRows(){
+ document.querySelectorAll("[data-qtyfor]").forEach(function(el){el.innerHTML=qtyRowHTML(el.getAttribute("data-qtyfor"));});
+}
+var grid=document.getElementById("menuGrid");
+grid.innerHTML=MENU.slice(0,5).map(function(m){
+ return '<div class="card"><h3>'+m.name+'</h3><p>'+m.desc+'</p><span class="price">'+money(m.price)+'</span>'+
+ '<div class="qtyrow" data-qtyfor="'+m.id+'"></div>'+
+ '<button class="addbtn" type="button" data-add="'+m.id+'">Add to Cart</button></div>';
+}).join("");
+paintQtyRows();
+document.addEventListener("click",function(e){
+ var qb=e.target.closest("[data-q]");
+ if(qb){
+  var id=qb.getAttribute("data-for"),q=qb.getAttribute("data-q");
+  if(q==="type"){
+   var v=prompt("Kitne cup chahiye? (zyada se zyada "+MAXQ+")",chosenQty[id]);
+   if(v===null)return;
+   var n=parseInt(v,10);
+   if(isNaN(n)||n<1){toast("Sahi sankhya likho, kam se kam 1 cup.");return;}
+   if(n>MAXQ){n=MAXQ;toast("Zyada se zyada "+MAXQ+" cup ek baar me.");}
+   chosenQty[id]=n;
+  }else{chosenQty[id]=parseInt(q,10);}
+  paintQtyRows();updateCustom();
+  return;
+ }
+ var ab=e.target.closest("[data-add]");
+ if(ab){
+  var item=MENU.filter(function(m){return m.id===ab.getAttribute("data-add");})[0];
+  addToCart(item.name,"",item.price,chosenQty[item.id]);
+ }
+});
+function cartCups(){return cart.reduce(function(s,i){return s+i.qty;},0);}
+function addToCart(name,detail,price,qty){
+ if(cartCups()+qty>MAXQ){qty=MAXQ-cartCups();if(qty<1){toast("Cart me pehle se "+MAXQ+" cup hain, isse zyada nahi.");return;}toast("Limit "+MAXQ+" cup hai, utne hi add kiye.");}
+ var found=cart.filter(function(i){return i.name===name&&i.detail===detail&&i.price===price;})[0];
+ if(found){found.qty+=qty;}else{cart.push({name:name,detail:detail,price:price,qty:qty});}
+ renderCart();
+ toast(qty+" x "+name+" cart me pad gayi · "+money(price*qty));
+}
+function renderCart(){
+ var box=document.getElementById("cartItems"),total=0,cups=0;
+ if(!cart.length){box.innerHTML='<p class="empty">Cart abhi khaali hai.<br>Upar menu se chai add karo ☕</p>';}
+ else{
+  box.innerHTML=cart.map(function(i,idx){
+   total+=i.price*i.qty;cups+=i.qty;
+   return '<div class="cartitem"><div class="nm"><b>'+i.name+'</b>'+(i.detail?'<small>'+i.detail+'</small>':'')+'<small>'+money(i.price)+' / cup</small></div>'+
+   '<div class="stepper"><button type="button" data-dec="'+idx+'" aria-label="Kam karo">−</button><b>'+i.qty+'</b><button type="button" data-inc="'+idx+'" aria-label="Badhao">+</button></div>'+
+   '<b>'+money(i.price*i.qty)+'</b><button class="remove" type="button" data-rem="'+idx+'">Hatao</button></div>';
+  }).join("");
+ }
+ document.getElementById("cartTotal").textContent=money(total);
+ document.getElementById("cartBtn").textContent="Cart ("+cups+") · "+money(total);
+}
+document.getElementById("cartItems").addEventListener("click",function(e){
+ var inc=e.target.closest("[data-inc]"),dec=e.target.closest("[data-dec]"),rem=e.target.closest("[data-rem]");
+ if(inc){var i=cart[+inc.getAttribute("data-inc")];if(cartCups()>=MAXQ){toast("Zyada se zyada "+MAXQ+" cup.");return;}i.qty++;}
+ else if(dec){var j=cart[+dec.getAttribute("data-dec")];j.qty--;if(j.qty<1)cart.splice(cart.indexOf(j),1);}
+ else if(rem){cart.splice(+rem.getAttribute("data-rem"),1);}
+ else return;
+ renderCart();
+});
+document.getElementById("cartBtn").addEventListener("click",function(){document.getElementById("cart").scrollIntoView({behavior:"smooth"});});
+function customSelection(){
+ var ings=[],price=BASE;
+ document.querySelectorAll(".ingcb:checked").forEach(function(cb){ings.push(cb.getAttribute("data-name"));price+=+cb.getAttribute("data-price");});
+ var detail=(ings.length?ings.join(", ")+" · ":"")+document.getElementById("cheeni").value+" · "+document.getElementById("kadak").value;
+ return {price:price,detail:detail};
+}
+function updateCustom(){
+ var s=customSelection();
+ document.getElementById("customTotal").textContent=money(s.price*chosenQty.custom)+(chosenQty.custom>1?" ("+money(s.price)+" x "+chosenQty.custom+")":"");
+}
+document.querySelectorAll(".ingcb,#cheeni,#kadak").forEach(function(el){el.addEventListener("change",updateCustom);});
+document.getElementById("addCustom").addEventListener("click",function(){
+ var s=customSelection();
+ addToCart("Meri Wali Chai (custom)",s.detail,s.price,chosenQty.custom);
+});
+document.getElementById("resetCustom").addEventListener("click",function(){
+ document.querySelectorAll(".ingcb").forEach(function(cb){cb.checked=false;});
+ document.getElementById("cheeni").selectedIndex=0;
+ document.getElementById("kadak").selectedIndex=0;
+ chosenQty.custom=1;paintQtyRows();updateCustom();
+ toast("Customization reset ho gaya.");
+});
+updateCustom();renderCart();
+var lastOrderText="";
+document.getElementById("orderForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ if(!cart.length){toast("Pehle cart me chai add karo ☕");document.getElementById("menu").scrollIntoView({behavior:"smooth"});return;}
+ var name=document.getElementById("custName").value.trim();
+ var phone=document.getElementById("custPhone").value.trim();
+ if(!name||phone.replace(/\D/g,"").length<10){toast("Naam aur sahi 10 digit phone number bharo.");return;}
+ var mode=document.querySelector('input[name=mode]:checked').value;
+ var pay=document.querySelector('input[name=pay]:checked').value;
+ var addr=document.getElementById("custAddr").value.trim();
+ if(mode==="Delivery"&&!addr){toast("Delivery ke liye address likho.");return;}
+ var total=0,lines=cart.map(function(i){total+=i.price*i.qty;return "• "+i.qty+" x "+i.name+(i.detail?" ("+i.detail+")":"")+" — "+money(i.price*i.qty);});
+ lastOrderText="DOSTI WALI CHAI – Kanpur\nOrder\n"+lines.join("\n")+"\nTotal: "+money(total)+"\nNaam: "+name+"\nPhone: "+phone+"\n"+mode+(addr?"\nAddress: "+addr:"")+"\nPayment: "+pay;
+ document.getElementById("orderText").textContent=lastOrderText;
+ document.getElementById("orderForm").style.display="none";
+ document.getElementById("confirm").style.display="block";
+ document.getElementById("confirm").scrollIntoView({behavior:"smooth"});
+});
+document.getElementById("copyOrder").addEventListener("click",function(){
+ function done(){toast("Order copy ho gaya. Jahan bhejna ho wahan paste kar do.");}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastOrderText).then(done,function(){fallback();});}
+ else fallback();
+ function fallback(){
+  var ta=document.createElement("textarea");ta.value=lastOrderText;document.body.appendChild(ta);ta.select();
+  try{document.execCommand("copy");done();}catch(err){toast("Copy nahi hua, upar wala order lamba dabakar copy karo.");}
+  document.body.removeChild(ta);
+ }
+});
+document.getElementById("newOrder").addEventListener("click",function(){
+ cart=[];renderCart();
+ document.getElementById("confirm").style.display="none";
+ var f=document.getElementById("orderForm");f.reset();f.style.display="block";
+ document.getElementById("menu").scrollIntoView({behavior:"smooth"});
+});
+/* Soft tapri tune — WebAudio bansuri-jaisi halki dhun, sirf button dabane par */
+var actx=null,tuneOn=false,tuneTimer=null,master=null;
+var NOTES=[293.66,329.63,392.00,440.00,523.25,440.00,392.00,329.63,293.66,246.94,293.66,329.63];
+function playNote(freq,when,dur){
+ var o=actx.createOscillator(),g=actx.createGain(),vib=actx.createOscillator(),vibG=actx.createGain();
+ o.type="sine";o.frequency.value=freq;
+ o.frequency.setValueAtTime(freq*0.985,when);
+ o.frequency.exponentialRampToValueAtTime(freq,when+0.12);
+ vib.frequency.value=5;vibG.gain.value=freq*0.004;
+ vib.connect(vibG);vibG.connect(o.frequency);
+ g.gain.setValueAtTime(0,when);
+ g.gain.linearRampToValueAtTime(0.14,when+0.09);
+ g.gain.setValueAtTime(0.14,when+dur-0.15);
+ g.gain.linearRampToValueAtTime(0,when+dur);
+ o.connect(g);g.connect(master);
+ o.start(when);vib.start(when);o.stop(when+dur+0.05);vib.stop(when+dur+0.05);
+}
+function playPhrase(){
+ if(!tuneOn)return;
+ var t=actx.currentTime+0.05,step=0.62;
+ NOTES.forEach(function(f,i){playNote(f,t+i*step,step*1.15);});
+ playNote(146.83,t,step*6);playNote(196.00,t+step*6,step*6);
+ tuneTimer=setTimeout(playPhrase,NOTES.length*step*1000+900);
+}
+var tuneBtn=document.getElementById("tuneBtn");
+tuneBtn.addEventListener("click",function(){
+ if(!actx){
+  var AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC){toast("Is phone me tune nahi chal payegi.");return;}
+  actx=new AC();master=actx.createGain();master.gain.value=0.6;master.connect(actx.destination);
+ }
+ if(actx.state==="suspended")actx.resume();
+ tuneOn=!tuneOn;
+ if(tuneOn){tuneBtn.textContent="⏸ Tapri Tune band karo";playPhrase();}
+ else{tuneBtn.textContent="🎵 Tapri Tune chalao";clearTimeout(tuneTimer);if(master)master.gain.linearRampToValueAtTime(0,actx.currentTime+0.4);setTimeout(function(){if(!tuneOn&&master)master.gain.value=0.6;},600);}
+});
+})();
+</script>
 </body>
 </html>
